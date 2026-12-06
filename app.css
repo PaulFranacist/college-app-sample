@@ -1,0 +1,70 @@
+/* Three Ravens College app — sample. Colours and fonts from the website's house style. */
+@view-transition { navigation: auto; }
+:root{
+  --brown:#631900; --button:#632400; --rust:#943616; --text:#202020;
+  --cream:#FFF8EB; --sand:#FFEBC2; --warm:#FFFBF9; --dark:#330D01;
+  --display:"Papyrus-Regular",Papyrus,Verdana,sans-serif;
+  --body:Verdana,"DejaVu Sans",sans-serif;
+  --btn:Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+a{color:var(--brown)}
+header.top{position:sticky;top:0;z-index:5;background:var(--sand);padding:calc(10px + env(safe-area-inset-top)) 18px 12px;
+  display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(51,13,1,.18)}
+header.top img{width:38px;height:38px;border-radius:50%;border:2px solid var(--brown)}
+header.top h1{font-family:var(--display);font-weight:700;color:var(--brown);font-size:1.35rem;letter-spacing:1.5px;margin:0;line-height:1.2}
+header.top small{display:block;font-family:var(--body);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--rust)}
+main{padding:16px 16px 8px;max-width:640px;margin:0 auto}
+.sample{background:var(--warm);border:1px dashed var(--rust);color:var(--rust);font-size:12px;padding:6px 10px;margin:0 0 14px;text-align:center}
+.kicker{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--rust);margin:0 0 4px}
+h2{font-family:var(--display);font-weight:700;color:var(--brown);font-size:1.4rem;letter-spacing:1.5px;margin:22px 0 10px;line-height:1.25}
+h3{font-family:var(--display);font-weight:700;color:var(--brown);font-size:1.2rem;letter-spacing:1px;margin:0 0 6px;line-height:1.25}
+.card{background:#fff;box-shadow:0 0 5px rgba(0,0,0,.35);padding:16px;margin:0 0 14px}
+.card.sand{background:var(--sand);box-shadow:none}
+.card p{margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.meta{font-size:13px;color:var(--rust)}
+.btn{display:block;text-align:center;background:var(--button);color:var(--warm);font-family:var(--btn);font-weight:700;
+  text-transform:uppercase;letter-spacing:.3px;font-size:15px;text-decoration:none;border-radius:99px;padding:13px 20px;margin:10px 0 0;border:0;width:100%}
+.btn.second{background:#fff;color:var(--brown);border:2px solid var(--rust)}
+.btn[disabled]{opacity:.55}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+ul.list{list-style:none;margin:0;padding:0;background:#fff;box-shadow:0 0 5px rgba(0,0,0,.35)}
+ul.list li{border-top:1px solid #EBDDC6}
+ul.list li:first-child{border-top:0}
+ul.list a{display:flex;align-items:center;gap:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+ul.list a b{display:block;color:var(--brown);font-weight:700}
+ul.list a span{display:block;font-size:13px;color:#5b3a2a}
+ul.list a::after{content:"›";margin-left:auto;color:var(--rust);font-size:22px;line-height:1}
+.ic{flex:0 0 36px;height:36px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center}
+.ic svg{width:20px;height:20px;stroke:var(--rust);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:8px;background:var(--sand);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--rust)}
+details{background:#fff;box-shadow:0 0 5px rgba(0,0,0,.35);margin:0 0 10px}
+summary{padding:14px 16px;font-weight:700;color:var(--brown);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--rust)}
+details[open] summary::before{content:"– "}
+details > div{padding:0 16px 14px}
+label{display:block;font-size:13px;color:var(--rust);text-transform:uppercase;letter-spacing:1px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;border:1px solid var(--rust);background:#fff;padding:10px 12px;color:var(--text)}
+textarea{min-height:160px;resize:vertical}
+.entry{border-left:4px solid var(--rust)}
+.lock{font-size:13px;color:#5b3a2a;display:flex;gap:8px;align-items:flex-start}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--warm);border-top:1px solid #E6D3B5;
+  display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:#7a5a48;text-decoration:none;padding:4px 0}
+nav.tabs svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a[aria-current="page"]{color:var(--brown);font-weight:700}
+nav.tabs a[aria-current="page"] svg{stroke-width:2.1}
+footer.note{font-size:12px;color:#7a5a48;text-align:center;padding:10px 16px 20px}
+.lock svg{flex:0 0 22px;width:22px;height:22px;stroke:var(--rust);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+[hidden]{display:none !important}
+.saved{background:var(--sand);color:var(--brown);font-weight:700;padding:8px 12px;margin:10px 0 0;text-align:center}
+.entry-card summary span{font-weight:400}
+.entry-card .entry-text{white-space:pre-wrap}
+.entry-card audio,#rec-note audio{width:100%;margin:6px 0}
+.link-btn{background:none;border:0;color:var(--rust);text-decoration:underline;font:inherit;font-size:13px;padding:6px 0;cursor:pointer}
