@@ -4,7 +4,7 @@
   "use strict";
 
   // ---- Settings ----
-  var ONESIGNAL_APP_ID = "";            // filled in once the college's OneSignal account exists
+  var ONESIGNAL_APP_ID = "e3c58690-fb08-44b0-ac2f-76385d371a2a";   // the college's OneSignal app (set up 6 Dec 2026)
   var SITE = "https://www.therapeutic-shamanism.co.uk";
   var API = SITE + "/wp-json/wp/v2";
   var PODCAST_PARENT = 122006;
@@ -164,7 +164,7 @@
     var base = location.pathname.replace(/[^/]*$/, "");          // e.g. /college-app-sample/
     window.OneSignalDeferred.push(function (OneSignal) {
       return OneSignal.init({
-        appId: ONESIGNAL_APP_ID,
+        appId: ONESIGNAL_APP_ID, safari_web_id: "web.onesignal.auto.47d572d6-ef9d-4d9d-8962-815db43f4beb",
         serviceWorkerPath: base.replace(/^\//, "") + "sw.js",
         serviceWorkerParam: { scope: base },
         notifyButton: { enable: false }, autoPrompt: false
