@@ -11,32 +11,44 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://www.therapeutic-shamanism.co.uk">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top"><img src="icon-180.png" alt=""><div><small>Three Ravens College</small><h1>My journal</h1></div></header>
+<header class="hero" style="background-image:url('https://www.therapeutic-shamanism.co.uk/wp-content/uploads/2026/12/refugia-blog-lit-candles-768x512.jpg')" role="img" aria-label="Lit candles glowing in the dark"><p class="kicker">Private · on this phone</p><h1>My journal</h1><p class=intro>Journeys, dreams and practice notes</p></header>
 <main>
 
-<div class="card sand"><p class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Private.</b> Your journal stays on this phone. The college never sees it and it is never sent anywhere. Save a copy for yourself whenever you like.</span></p></div>
+<p class="lockline"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Private.</b> Your journal stays on this phone. The college never sees it.</span></p>
 
-<h2>New entry</h2>
-<form class="card" id="journal-form">
+<details class="new-entry" id="new-entry" open>
+<summary>New entry</summary>
+<form id="journal-form">
   <label for="d">Date</label><input id="d" type="date">
-  <label for="k">Kind of entry</label>
-  <select id="k"><option>Lower-World journey</option><option>Upper-World journey</option><option>middle-world journey</option><option>Dream</option><option>Practice notes</option><option>Other</option></select>
+  <span class="label">Kind of entry</span>
+  <div class="kinds" role="radiogroup" aria-label="Kind of entry">
+    <label><input type="radio" name="k" value="Lower-World journey" checked><span class="k-lower">Lower-World</span></label>
+    <label><input type="radio" name="k" value="Upper-World journey"><span class="k-upper">Upper-World</span></label>
+    <label><input type="radio" name="k" value="middle-world journey"><span class="k-middle">middle-world</span></label>
+    <label><input type="radio" name="k" value="Dream"><span class="k-dream">Dream</span></label>
+    <label><input type="radio" name="k" value="Practice notes"><span class="k-practice">Practice</span></label>
+    <label><input type="radio" name="k" value="Other"><span class="k-other">Other</span></label>
+  </div>
   <label for="t">Title (optional)</label><input id="t" type="text">
   <label for="w">What happened</label><textarea id="w" placeholder="Write it down while it's fresh…"></textarea>
-  <button class="btn second" id="rec" type="button">Record a voice note</button>
-  <div class="meta" id="rec-note" style="margin-top:6px"></div>
-  <label for="ph">Photos of drawings (optional)</label><input id="ph" type="file" accept="image/*" multiple>
+  <div class="two">
+    <button class="btn second" id="rec" type="button">🎙 Voice note</button>
+    <label class="btn second file">📷 Photos<input id="ph" type="file" accept="image/*" multiple></label>
+  </div>
+  <div class="meta" id="rec-note"></div>
   <div class="thumbs" id="ph-thumbs"></div>
   <button class="btn" id="save" type="button">Save</button>
   <p class="saved" id="status" hidden></p>
 </form>
+</details>
 
-<h2>Past entries</h2>
-<input id="search" type="search" placeholder="Search my journal" style="margin-bottom:12px">
-<div id="entries"></div>
+<div class="head2"><h2>Past entries</h2></div>
+<input id="search" type="search" placeholder="Search my journal" aria-label="Search my journal">
+<div id="entries" class="entries"></div>
 <button class="btn second" id="copy" type="button">Save a copy of my journal</button>
 <p class="muted" style="margin-top:8px">The copy is one file that opens in a web browser, with your voice notes and photos inside it. Keep it somewhere safe: if you lose or change your phone, the journal on it goes too.</p>
 

@@ -11,10 +11,11 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://www.therapeutic-shamanism.co.uk">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top"><img src="icon-180.png" alt=""><div><small>Three Ravens College</small><h1>Notifications</h1></div></header>
+<header class="hero" style="background-image:url('https://www.therapeutic-shamanism.co.uk/wp-content/uploads/2026/12/refugia-starlings-murmuration-768x512.jpg')" role="img" aria-label="A flock of starlings moving as one over a meadow at dusk"><a class="back" href="more.html" aria-label="Back to More">‹</a><p class="kicker">Stay in the loop</p><h1>Notifications</h1><p class=intro>Choose what the app tells you about</p></header>
 <main>
 
 <div class="card sand" id="push-off"><p>Notifications are being set up and will be switched on here soon.</p></div>
@@ -23,15 +24,15 @@
     <p id="push-state">Notifications are off on this phone.</p>
     <button class="btn" id="push-allow" type="button">Turn on notifications</button>
   </div>
-  <h2>What to tell me about</h2>
-  <form class="card" id="topics">
-    <label class="check"><input type="checkbox" name="sessions" checked> Live-session reminders and Zoom times</label>
-    <label class="check"><input type="checkbox" name="college" checked> College news and course information</label>
-    <label class="check"><input type="checkbox" name="blog" checked> New blog articles and news posts</label>
-    <label class="check"><input type="checkbox" name="podcast"> New podcast episodes</label>
-    <label class="check"><input type="checkbox" name="newsletter"> Newsletters</label>
-    <p class="muted">Your choices are kept with the notification service so it only sends what you've ticked. You can change them, or turn notifications off, at any time.</p>
+  <div class="head2"><h2>What to tell me about</h2></div>
+  <form class="toggles" id="topics">
+    <label class="toggle" style="background-image:url('https://www.therapeutic-shamanism.co.uk/wp-content/uploads/2026/12/course-map-forest-fire-light-768x285.webp')"><input type="checkbox" name="sessions" checked><span>Live-session reminders and Zoom times</span></label>
+    <label class="toggle" style="background-image:url('https://www.therapeutic-shamanism.co.uk/wp-content/uploads/2026/12/refugia-circle-by-the-fire-768x432.jpg')"><input type="checkbox" name="college" checked><span>College news and course information</span></label>
+    <label class="toggle" style="background-image:url('https://www.therapeutic-shamanism.co.uk/wp-content/uploads/2026/12/betwixt-deer-misty-meadow-dawn-768x512.jpg')"><input type="checkbox" name="blog" checked><span>New blog articles and news posts</span></label>
+    <label class="toggle" style="background-image:url('https://www.therapeutic-shamanism.co.uk/wp-content/uploads/2026/12/course-map-river-dawn-light-768x285.webp')"><input type="checkbox" name="podcast"><span>New podcast episodes</span></label>
+    <label class="toggle" style="background-image:url('https://www.therapeutic-shamanism.co.uk/wp-content/uploads/2026/12/course-map-trail-bluebell-path-768x510.webp')"><input type="checkbox" name="newsletter"><span>Newsletters</span></label>
   </form>
+  <p class="muted">Your choices are kept with the notification service so it only sends what you've ticked. You can change them, or turn notifications off, at any time.</p>
 </div>
 
 </main>

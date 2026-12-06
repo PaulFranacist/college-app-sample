@@ -1,7 +1,7 @@
 /* Keeps the app's pages on the phone so it opens without internet, and carries notifications (OneSignal). */
 try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"); } catch (e) {}
 
-const CACHE = "three-ravens-v2";
+const CACHE = "three-ravens-v3";
 const FILES = ["./", "index.html", "courses.html", "journal.html", "groups.html", "more.html", "alerts.html", "support.html",
   "app.css", "app.js", "manifest.webmanifest", "data/courses.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
@@ -9,12 +9,18 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("three-ravens-") && k !== CACHE).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("three-ravens-") && k !== CACHE && k !== PHOTOS).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 // Fresh copy when online (given up after 4 seconds on a weak signal), the saved copy otherwise.
+const PHOTOS = "three-ravens-photos";   // the college website's photographs, kept once seen
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  const url = new URL(e.request.url);
+  if (e.request.method === "GET" && url.hostname === "www.therapeutic-shamanism.co.uk" && url.pathname.startsWith("/wp-content/uploads/")) {
+    e.respondWith(caches.open(PHOTOS).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => { c.put(e.request, r.clone()); return r; }))));
+    return;
+  }
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith((async () => {
     const cached = await caches.match(e.request, { ignoreSearch: true });
     try {

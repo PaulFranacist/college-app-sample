@@ -48,6 +48,29 @@
   });
   window.addEventListener("appinstalled", function () { if (installBox) installBox.hidden = true; });
 
+  // ---- Greeting on the home page ----
+  if ($("greet")) { var h = new Date().getHours(); $("greet").textContent = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
+
+  // Photographs already on the college website, used where a post or course has none of its own.
+  var UP = SITE + "/wp-content/uploads/";
+  var PIC = {
+    start: UP + "2026/12/course-map-trail-start-path-768x512.webp", betwixt: UP + "2026/12/betwixt-misty-field-dawn-lone-tree-768x1152.jpg",
+    refugia: UP + "2026/12/refugia-blog-misty-lake-pine-island-768x576.jpg", future: UP + "2026/12/course-map-trail-mountain-lake-768x550.webp",
+    lower: UP + "2025/07/Lower-World-Exit-2-768x576.jpg", worlds: UP + "2026/12/course-map-trail-fireweed-lake-768x576.webp",
+    tribe: UP + "2026/12/refugia-circle-by-the-fire-768x432.jpg", aps: UP + "2026/12/betwixt-deer-misty-meadow-dawn-768x512.jpg",
+    intro: UP + "2026/12/course-map-trail-bluebell-path-768x510.webp", time: UP + "2026/12/betwixt-river-stones-morning-fog-768x1151.jpg",
+    tree: UP + "2026/12/course-map-trail-great-tree-768x464.webp", forest: UP + "2026/12/course-map-trail-forest-river-768x480.webp",
+    podcast: UP + "2026/11/Episode-01-cover-768x432.webp"
+  };
+  function coursePic(name) {
+    var rules = [[/first steps/i, "start"], [/betwixt/i, "betwixt"], [/refugia/i, "refugia"], [/choosing the future/i, "future"],
+      [/shamanic worlds/i, "worlds"], [/lower.world/i, "lower"], [/inner tribe/i, "tribe"], [/animal, plant/i, "aps"],
+      [/mini intro/i, "intro"], [/time travel/i, "time"], [/bundle/i, "tree"]];
+    for (var i = 0; i < rules.length; i++) if (rules[i][0].test(name)) return PIC[rules[i][1]];
+    return PIC.forest;
+  }
+  function bg(url) { return url ? ' style="background-image:url(\'' + esc(url) + '\')"' : ""; }
+
   // ---- News, blogs and podcast from the college website ----
   function picture(post) {
     try {
@@ -56,7 +79,7 @@
     } catch (e) { return ""; }
   }
   function loadPosts() {
-    var q = "?per_page=6&_embed=wp:featuredmedia";
+    var q = "?per_page=8&_embed=wp:featuredmedia";
     return Promise.all([
       getJSON(API + "/news" + q, "news").catch(function () { return []; }),
       getJSON(API + "/blog" + q, "blog").catch(function () { return []; })
@@ -68,47 +91,66 @@
       return all;
     });
   }
-  var feedHome = $("feed-home"), feedList = $("feed-list");
-  if (feedHome || feedList) loadPosts().then(function (posts) {
-    if (feedHome) {
-      var n = +feedHome.dataset.count || 5;
-      feedHome.innerHTML = posts.slice(0, n).map(function (p, i) {
-        return '<a class="tile' + (i === 0 ? " wide" : "") + '" target="_blank" rel="noopener" href="' + esc(p.link) + '"' +
-          (p.img ? ' style="background-image:url(\'' + esc(p.img) + '\')"' : "") + '><span><small>' + p.kind + " · " + esc(niceDate(p.date)) + "</small>" + esc(p.title) + "</span></a>";
-      }).join("") || '<p class="muted">Nothing to show just now.</p>';
-    }
-    if (feedList) {
-      feedList.innerHTML = posts.map(function (p) {
-        return '<li><a target="_blank" rel="noopener" href="' + esc(p.link) + '"><span><b>' + esc(p.title) + "</b><span>" + p.kind + " · " + esc(niceDate(p.date)) + "</span></span></a></li>";
-      }).join("");
-    }
+  function pcard(p) {
+    return '<a class="pcard" target="_blank" rel="noopener" href="' + esc(p.link) + '"' + bg(p.img || PIC.forest) + '>' +
+      '<i class="chip">' + esc(p.kind) + '</i><span><small>' + esc(niceDate(p.date)) + "</small>" + esc(p.title) + "</span></a>";
+  }
+  var feeds = [$("feed-home"), $("feed-list")].filter(Boolean);
+  if (feeds.length) loadPosts().then(function (posts) {
+    feeds.forEach(function (el) {
+      el.innerHTML = posts.slice(0, +el.dataset.count || 8).map(pcard).join("") || '<p class="muted">Nothing to show just now.</p>';
+    });
   }).catch(function () {
-    if (feedHome) feedHome.innerHTML = '<p class="muted">Couldn\'t load the latest news. Check your internet connection.</p>';
+    feeds.forEach(function (el) { el.innerHTML = '<p class="muted">Couldn\'t load the latest news. Check your internet connection.</p>'; });
   });
 
-  var podcast = $("podcast-list");
-  if (podcast) getJSON(API + "/pages?parent=" + PODCAST_PARENT + "&per_page=20&orderby=date&order=desc&_fields=title,link,date", "podcast")
+  var pods = [$("podcast-home"), $("podcast-list")].filter(Boolean);
+  if (pods.length) getJSON(API + "/pages?parent=" + PODCAST_PARENT + "&per_page=20&orderby=date&order=desc&_embed=wp:featuredmedia", "podcast")
     .then(function (pages) {
       var eps = pages.filter(function (p) { return /^episode/i.test(plain(p.title.rendered)); });
-      podcast.innerHTML = eps.map(function (p) {
-        return '<li><a target="_blank" rel="noopener" href="' + esc(p.link) + '"><span><b>' + esc(plain(p.title.rendered)) + "</b><span>This Wild and Precious Life · " + esc(niceDate(p.date)) + "</span></span></a></li>";
-      }).join("") || '<li><a href="' + SITE + '/podcast/" target="_blank" rel="noopener"><span><b>The podcast page</b></span></a></li>';
-    }).catch(function () {});
+      pods.forEach(function (el) {
+        el.innerHTML = eps.slice(0, +el.dataset.count || 6).map(function (p) {
+          var t = plain(p.title.rendered), m = t.match(/^episode\s*(\d+)\s*[:–—-]?\s*(.*)$/i);
+          return '<a class="pcard ep" target="_blank" rel="noopener" href="' + esc(p.link) + '"' + bg(picture(p) || PIC.podcast) + '>' +
+            '<i class="chip">' + (m ? "Episode " + esc(m[1]) : "Podcast") + '</i><span><small>This Wild and Precious Life</small>' + esc(m && m[2] ? m[2] : t) + "</span></a>";
+        }).join("") || '<a class="pcard ep" href="' + SITE + '/podcast/" target="_blank" rel="noopener"' + bg(PIC.podcast) + '><span>The podcast page</span></a>';
+      });
+    }).catch(function () { pods.forEach(function (el) { el.innerHTML = '<p class="muted">Couldn\'t load the podcast. Check your internet connection.</p>'; }); });
 
   // ---- Courses that can be booked (copied from the college shop every few hours) ----
-  function stone(c, first) {
-    var when = c.start && c.start !== "9999-99" ? new Date(c.start + "-01T12:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : "Start any time";
-    return '<div class="stone' + (first ? " first" : "") + '"><span class="meta">' + esc(when) + "</span><b>" + esc(c.name) + '</b><span class="price">' + esc(c.price) +
-      '</span><br><a class="book" target="_blank" rel="noopener" href="' + esc(c.url) + '">Book now</a></div>';
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function ccard(c, row) {
+    var any = !c.start || c.start === "9999-99", mo = any ? "" : MONTHS[+c.start.slice(5, 7) - 1], yr = any ? "" : c.start.slice(0, 4);
+    var name = c.name.replace(/\s+[–-]\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[^–]*$/i, "").replace(/\s+[–-]\s+self paced$/i, "");
+    var date = any ? '<i class="when any">Any<br>time</i>' : '<i class="when">' + mo + "<b>" + yr + "</b></i>";
+    var price = c.price === "£0" ? "Free" : c.price;
+    return '<a class="ccard' + (row ? " row" : "") + '" target="_blank" rel="noopener" href="' + esc(c.url) + '">' +
+      '<span class="pic"' + bg(coursePic(c.name)) + ">" + date + "</span>" +
+      '<span class="txt"><b>' + esc(name) + '</b><span class="foot"><span class="price">' + esc(price) + '</span><span class="book">Book</span></span></span></a>';
   }
   var coursesHome = $("courses-home"), coursesAll = $("courses-all");
   if (coursesHome || coursesAll) getJSON("data/courses.json", "courses").then(function (d) {
     var list = d.courses || [];
     if (coursesHome) coursesHome.innerHTML = list.filter(function (c) { return c.start !== "9999-99"; })
-      .slice(0, +coursesHome.dataset.count || 3).map(function (c, i) { return stone(c, i === 0); }).join("");
+      .slice(0, +coursesHome.dataset.count || 6).map(function (c) { return ccard(c); }).join("");
     if (coursesAll) {
-      coursesAll.innerHTML = list.map(function (c, i) { return stone(c, i === 0); }).join("") || '<p class="muted">No courses open for booking just now.</p>';
-      if ($("courses-updated") && d.updated) $("courses-updated").textContent = "Course list last checked " + niceDate(d.updated.slice(0, 10)) + ".";
+      var draw = function (f) {
+        var html = "", last = "";
+        list.filter(function (c) { return f === "all" || (f === "self") === (c.start === "9999-99"); }).forEach(function (c) {
+          var g = c.start === "9999-99" ? "Start any time" : new Date(c.start + "-01T12:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+          if (g !== last) { html += '<h3 class="month">' + esc(g) + "</h3>"; last = g; }
+          html += ccard(c, true);
+        });
+        coursesAll.innerHTML = html || '<p class="muted">No courses open for booking just now.</p>';
+      };
+      draw("all");
+      var chips = $("course-filter");
+      if (chips) chips.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        Array.prototype.forEach.call(chips.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        draw(b.dataset.f);
+      });
+      if ($("courses-updated") && d.updated) $("courses-updated").textContent = "Booking and paying happen on the college website. Course list last checked " + niceDate(d.updated.slice(0, 10)) + ".";
     }
   }).catch(function () {
     [coursesHome, coursesAll].forEach(function (el) { if (el) el.innerHTML = '<p class="muted">Couldn\'t load the course list. Check your internet connection.</p>'; });
@@ -204,12 +246,15 @@
       }
       items.forEach(function (e) {
         var card = document.createElement("details");
-        card.className = "entry-card";
-        card.innerHTML = "<summary>" + esc(e.title || e.kind) + '<span class="meta"> · ' + esc(niceDate(e.date)) + "</span></summary>" +
-          '<div><p class="meta">' + esc(e.kind) + "</p>" + (e.text ? '<p class="entry-text">' + esc(e.text) + "</p>" : "") +
+        card.className = "entry-card " + kindClass(e.kind);
+        card.innerHTML = "<summary>" + (e.photos && e.photos.length ? '<img class="thumb" alt="">' : '<i class="dot"></i>') +
+          '<span class="et"><small>' + esc(e.kind.replace(/ journey$/, "")) + " · " + esc(niceDate(e.date)) + "</small>" + esc(e.title || firstWords(e.text) || e.kind) +
+          (e.audio ? ' <span class="has">🎙</span>' : "") + "</span></summary>" +
+          "<div>" + (e.text ? '<p class="entry-text">' + esc(e.text) + "</p>" : "") +
           (e.audio ? '<audio controls preload="none"></audio>' : "") + '<div class="pics"></div>' +
           '<button class="link-btn" type="button">Delete this entry</button></div>';
         if (e.audio) card.querySelector("audio").src = URL.createObjectURL(e.audio);
+        if (e.photos && e.photos.length) card.querySelector(".thumb").src = URL.createObjectURL(e.photos[0]);
         (e.photos || []).forEach(function (b) { var im = document.createElement("img"); im.alt = "Photo of a drawing"; im.src = URL.createObjectURL(b); card.querySelector(".pics").appendChild(im); });
         card.querySelector(".link-btn").addEventListener("click", function () {
           if (confirm("Delete this entry? It can't be brought back.")) deleteEntry(e.id).then(render);
@@ -218,6 +263,8 @@
       });
     });
   }
+  function kindClass(k) { k = (k || "").toLowerCase(); return k.indexOf("lower") === 0 ? "k-lower" : k.indexOf("upper") === 0 ? "k-upper" : k.indexOf("middle") === 0 ? "k-middle" : k === "dream" ? "k-dream" : k.indexOf("practice") === 0 ? "k-practice" : "k-other"; }
+  function firstWords(t) { t = (t || "").trim().split(/\s+/).slice(0, 7).join(" "); return t ? t + "…" : ""; }
 
   // Voice notes
   if (!(navigator.mediaDevices && window.MediaRecorder)) { recBtn.disabled = true; recNote.textContent = "Voice notes aren't available on this phone."; }
@@ -229,10 +276,10 @@
       recorder.onstop = function () {
         stream.getTracks().forEach(function (t) { t.stop(); });
         pendingAudio = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
-        recBtn.textContent = "Record again"; recNote.textContent = "Voice note ready. ";
+        recBtn.textContent = "🎙 Record again"; recNote.textContent = "Voice note ready. ";
         var a = document.createElement("audio"); a.controls = true; a.src = URL.createObjectURL(pendingAudio); recNote.appendChild(a);
       };
-      recorder.start(); recBtn.textContent = "Stop recording"; recNote.textContent = "Recording…";
+      recorder.start(); recBtn.textContent = "■ Stop"; recNote.textContent = "Recording…";
     }).catch(function () { recNote.textContent = "The phone didn't allow the microphone."; });
   });
 
@@ -258,12 +305,12 @@
   });
 
   saveBtn.addEventListener("click", function () {
-    var entry = { id: Date.now().toString(36), date: $("d").value || localISO(), kind: $("k").value,
+    var entry = { id: Date.now().toString(36), date: $("d").value || localISO(), kind: (form.querySelector("input[name=k]:checked") || {}).value || "Other",
                   title: $("t").value.trim(), text: $("w").value.trim(), audio: pendingAudio, photos: pendingPhotos };
     if (!entry.text && !entry.audio && !entry.title && !entry.photos.length) { say("Write something, record a voice note or add a photo first."); return; }
     putEntry(entry).then(function () {
       $("t").value = ""; $("w").value = ""; pendingAudio = null; pendingPhotos = []; thumbs.innerHTML = "";
-      recBtn.textContent = "Record a voice note"; recNote.textContent = "";
+      recBtn.textContent = "🎙 Voice note"; recNote.textContent = "";
       say("Saved on this phone."); setTimeout(function () { say(""); }, 3000);
       return render();
     }).catch(function () { say("Sorry, that didn't save. Please try again."); });
