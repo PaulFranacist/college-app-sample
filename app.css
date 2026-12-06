@@ -7,7 +7,7 @@
   --display:"Papyrus-Regular",Papyrus,Verdana,sans-serif;
   --body:Verdana,"DejaVu Sans",sans-serif;
   --btn:Helvetica,Arial,sans-serif;
-  --shade:linear-gradient(180deg,rgba(51,13,1,.05) 30%,rgba(51,13,1,.88));
+  --shade:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.35) 70%,rgba(0,0,0,.78));
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -19,7 +19,8 @@ a{color:var(--brown)}
 /* ---- Photo headers ---- */
 .hero{position:relative;min-height:210px;background:var(--dark) center/cover no-repeat;color:var(--cream);
   display:flex;flex-direction:column;justify-content:flex-end;padding:calc(18px + env(safe-area-inset-top)) 20px 20px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,13,1,.35),rgba(51,13,1,.15) 35%,rgba(51,13,1,.9))}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72))}
+.hero.home::before{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 15%,rgba(0,0,0,0) 30%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.75))}
 .hero > *{position:relative;margin:0}
 .hero h1{font-family:var(--display);font-weight:700;font-size:1.9rem;letter-spacing:2.5px;line-height:1.15;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .hero .kicker{color:var(--sand);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
@@ -103,7 +104,7 @@ h3.month{font-size:1.1rem;margin:22px 0 10px;padding-bottom:4px;border-bottom:1p
 .banner{position:relative;display:block;min-height:120px;margin:22px 0 0;background:#6b5a46 center/cover no-repeat;color:#fff;text-decoration:none;overflow:hidden;
   box-shadow:0 6px 18px -8px rgba(51,13,1,.6)}
 .banner.tall{min-height:200px}
-.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(51,13,1,.9),rgba(51,13,1,.25))}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.72))}
 .banner span{position:absolute;left:16px;right:40px;bottom:14px;z-index:1;font-size:13.5px;line-height:1.4}
 .banner b{display:block;font-family:var(--display);font-size:1.3rem;letter-spacing:1.5px;margin-bottom:2px}
 .banner::before{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:2;font-size:34px;color:var(--sand)}
@@ -134,7 +135,7 @@ h3.month{font-size:1.1rem;margin:22px 0 10px;padding-bottom:4px;border-bottom:1p
 /* ---- Notifications ---- */
 .toggles{display:grid;gap:10px}
 .toggle{position:relative;display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;background:#6b5a46 center/cover;color:#fff;cursor:pointer;overflow:hidden}
-.toggle::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(51,13,1,.92),rgba(51,13,1,.45))}
+.toggle::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.1))}
 .toggle > *{position:relative}
 .toggle span{font-size:14.5px;font-weight:700;line-height:1.35}
 .toggle input{flex:0 0 auto;appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:99px;background:rgba(255,248,235,.35);border:2px solid var(--sand);margin:0;padding:0;transition:background .2s}
@@ -195,3 +196,6 @@ nav.tabs a[aria-current="page"] svg{stroke-width:2.1}
 /* Podcast covers already carry their title: show only the episode number on them. */
 .pcard.ep::after{display:none}
 .pcard.ep span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Photos keep their own colours (Paul, 6 Dec 2026): only a soft near-black shade behind the words, plus a light text shadow. */
+.hero > *,.pcard span,.ptile span,.banner span,.toggle span{text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.hero .btn,.hero .seal{text-shadow:none}
