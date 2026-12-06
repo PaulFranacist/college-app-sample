@@ -62,9 +62,12 @@ h3{font-family:var(--display);font-weight:700;color:var(--brown);font-size:1.2re
 .rail::-webkit-scrollbar{display:none}
 .rail.wide{grid-auto-columns:84%}
 .rail.courses{grid-auto-columns:62%}
+.rail.small{grid-auto-columns:44%;gap:10px}
+.rail.small .pcard span{left:9px;right:9px;bottom:9px}
+.rail.small .chip{top:7px;left:7px}
 .rail > *{scroll-snap-align:start}
 .rail > p{grid-column:1/-1}
-@media (min-width:620px){.rail{grid-auto-columns:42%}.rail.wide{grid-auto-columns:56%}.rail.courses{grid-auto-columns:36%}}
+@media (min-width:620px){.rail{grid-auto-columns:42%}.rail.wide{grid-auto-columns:56%}.rail.courses{grid-auto-columns:36%}.rail.small{grid-auto-columns:23%}}
 
 .pcard{position:relative;display:block;aspect-ratio:4/5;background:#6b5a46 center/cover no-repeat;color:#fff;text-decoration:none;overflow:hidden;
   box-shadow:0 6px 18px -8px rgba(51,13,1,.6)}
