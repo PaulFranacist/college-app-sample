@@ -121,7 +121,8 @@
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function ccard(c, row) {
     var any = !c.start || c.start === "9999-99", mo = any ? "" : MONTHS[+c.start.slice(5, 7) - 1], yr = any ? "" : c.start.slice(0, 4);
-    var name = c.name.replace(/\s+[–-]\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[^–]*$/i, "").replace(/\s+[–-]\s+self paced$/i, "");
+    var name = c.name.replace(/\s+[–-]\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[^–]*$/i, "").replace(/\s+[–-]\s+self paced$/i, "")
+      .replace(/\b(First|Next|Further) Steps\b/g, "$1-Steps").replace(/\b(Lower|Upper) World\b/g, "$1-World");   // house style
     var date = any ? '<i class="when any">Any<br>time</i>' : '<i class="when">' + mo + "<b>" + yr + "</b></i>";
     var price = c.price === "£0" ? "Free" : c.price;
     return '<a class="ccard' + (row ? " row" : "") + '" target="_blank" rel="noopener" href="' + esc(c.url) + '">' +
