@@ -1,7 +1,7 @@
 /* Keeps the app's pages on the phone so it opens without internet, and carries notifications (OneSignal). */
 try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"); } catch (e) {}
 
-const CACHE = "three-ravens-v7";
+const CACHE = "three-ravens-v8";
 const FILES = ["./", "index.html", "courses.html", "journal.html", "groups.html", "more.html", "alerts.html", "support.html",
   "app.css", "app.js", "manifest.webmanifest", "data/courses.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
