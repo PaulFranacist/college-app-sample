@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T06:34Z",
+ "updated": "2026-12-15T05:22Z",
  "courses": [
   {
    "name": "Betwixt and Between – Jan 2027",
@@ -80,9 +80,15 @@
    "start": "2027-10"
   },
   {
-   "name": "Inner Tribe (Part 1) – Oct 2027",
-   "price": "£150",
-   "url": "https://www.therapeutic-shamanism.co.uk/product/inner-tribe-part-1-oct-2027/",
+   "name": "Inner Tribe – Oct 2027",
+   "price": "£300",
+   "url": "https://www.therapeutic-shamanism.co.uk/product/inner-tribe-oct-2027/",
+   "start": "2027-10"
+  },
+  {
+   "name": "QAD – Inner Tribe – Oct 2027",
+   "price": "£30",
+   "url": "https://www.therapeutic-shamanism.co.uk/product/qad-inner-tribe-oct-2027/",
    "start": "2027-10"
   },
   {
@@ -90,12 +96,6 @@
    "price": "£25",
    "url": "https://www.therapeutic-shamanism.co.uk/product/refugia-oct-dec-2027/",
    "start": "2027-10"
-  },
-  {
-   "name": "QAD – Inner Tribe (Part 1) – Nov 2027",
-   "price": "£15",
-   "url": "https://www.therapeutic-shamanism.co.uk/product/qad-inner-tribe-part-1-nov-2027/",
-   "start": "2027-11"
   },
   {
    "name": "ANIMAL, PLANT & STONE: Working With the Other-than-Human People – Self Paced",
